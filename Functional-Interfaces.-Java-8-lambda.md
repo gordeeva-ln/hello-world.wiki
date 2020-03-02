@@ -11,6 +11,27 @@
 * Runnable / void run()
 * Callable<T> / T call()
 
+Основные
+* Function<T, R> :: T => R
+* Predicate<T> :: T => boolean
+* Supplier<T> :: () => T
+* Consumer<T> :: T => void
+
+* UnaryOperator<T> :: T => T
+* BinaryOperator<T> :: T => T => T
+
+* BiFunction<T, U, R> :: T => U => R
+* Predicate<T, U> :: T => U => boolean
+* Consumer<T, U> :: T => U => void
+
+Проблема: в джаве нет возможности generic параметризовать примитивным типом и придется работать с оберткой, поэтому были введены специальные интерфейсы:
+
+* IntPredicate
+* IntBinaryOperator
+* IntToDoubleFunction
+* ObjIntConsumer
+* ToIntBiFunction
+
 ## Лямбда
 
 Синтаксис для инстанцирования функционального интерфейса.
