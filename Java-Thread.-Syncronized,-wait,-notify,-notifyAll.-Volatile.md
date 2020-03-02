@@ -311,3 +311,9 @@ Notify и NotifyAll - НЕ отдают блокировку.
     Task t = queue.get();
     // обработка задания
     t.notify();
+
+## Volatile-переменные
+
+    volatile int a;
+
+Не нужно делать все volatile, потому что ДОРОГО. 
