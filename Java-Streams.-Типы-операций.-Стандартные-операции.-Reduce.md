@@ -89,3 +89,32 @@ Stream - НЕ коллекция, это поток элементов обра�
 * concat(stream1, stream2)
 * range/rangeClosed(0, 100)
 * empty()
+
+## Редукция
+В ней нужно указать:
+1. начальное значение
+2. как к частично посчитанному результату добавлять следующий элемент
+3. как из двух частично посчитанных результатов получать результат (для параллельных стримов)
+
+Итого. Есть три операции:
+
+1. Определение контейнера, который будет содержать итоговый результат (Должен возвращать ПУСТОЙ контейнер)
+* Constructor: Supplier
+* () -> new StringBuffer();
+* StringBuffer::new
+2. Добавление элемента к контейнеру
+* Accumulator: Function
+* (StringBuffer sb, String s) -> sb.append(s);
+* StringBuffer::add
+3. Совмещение двух частично заполненных контейнеров
+* Combiner: Function
+* (StringBuffer sb1, StringBuffer sb2) -> sb1.append(sb2)
+* StringBuffer::add
+
+Итого:
+    .collect(
+        StringBuffer::new, 
+        StringBuffer::append,
+        StringBuffer::append);
+
+Для этого придумали запись проще: Collectors.joining(delimiter?, start?, end?) - возвращает уже строку, а не StringBuffer.
